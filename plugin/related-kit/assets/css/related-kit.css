@@ -1,0 +1,95 @@
+/* Related Kit: front-end styles. Kept small so themes can restyle easily. */
+
+.relkit-related {
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+.relkit-related a:focus-visible,
+.relkit-block a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.relkit-related h3 {
+	font-size: 125%;
+	font-weight: 700;
+	margin: 0;
+	padding: 0 0 5px;
+}
+
+/* Thumbnails layout. Sizes are added inline from the chosen image size. */
+.relkit-thumbnails-horizontal .relkit-thumbnail {
+	display: inline-block;
+	vertical-align: top;
+	margin: 5px 5px 5px 0;
+	border: 1px solid rgba(128, 128, 128, 0.2);
+	text-decoration: none;
+}
+
+.relkit-thumbnails-horizontal .relkit-thumbnail > img,
+.relkit-thumbnails-horizontal .relkit-thumbnail-default {
+	display: block;
+	margin: 5px;
+	object-fit: cover;
+	overflow: hidden;
+}
+
+.relkit-thumbnail-default > img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.relkit-thumbnails-horizontal .relkit-thumbnail-title {
+	display: block;
+	margin: 0 7px 7px;
+	font-size: 0.95em;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+/* Block. */
+.relkit-block .relkit-block-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.relkit-block .relkit-block-item {
+	margin: 0 0 0.75em;
+}
+
+.relkit-block .relkit-block-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	gap: 1em;
+}
+
+.relkit-block .relkit-block-grid .relkit-block-item {
+	margin: 0;
+}
+
+.relkit-block .relkit-block-image {
+	display: block;
+	margin-bottom: 0.4em;
+}
+
+.relkit-block .relkit-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+.relkit-block .relkit-block-excerpt {
+	margin: 0.25em 0 0;
+	font-size: 0.9em;
+}
+
+.relkit-block-notice {
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.8;
+}

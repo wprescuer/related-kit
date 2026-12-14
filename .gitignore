@@ -1,0 +1,8 @@
+/_input/
+/dist/
+/gapped-plugins-research-*.md
+__pycache__/
+*.pyc
+/test-env/pc-raw.json
+/test-env/results/trial-*.txt
+/test-env/cookies*

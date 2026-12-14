@@ -1,0 +1,92 @@
+== B: WordPress 6.4.5, PHP 7.4.33, DB 11.8.10-MariaDB-ubu2404
+Success: Installed 1 of 1 plugins.
+YARPP settings form posted: 200 saved
+Success: Updated custom field 'yarpp_meta'.
+Success: Added widget to sidebar.
+yarpp option: {'threshold': '2', 'limit': '5', 'rss_limit': '3', 'weight': {'title': 1, 'body': 1, 'tax': {'category': 3, 'post_tag': 1, 'genre': 1}}, 'require_tax': {'genre': 1}, 'exclude': '7', 'cross_relate': False, 'include_post_type': 'post,page,book', 'include_sticky_posts': 0, 'template': False, 'auto_display_post_types': ['post', 'book']}
+hidden post: 6
+http snapshot added for 56 posts
+YARPP REST over HTTP for book 50 (in-process snapshots reuse YARPP's first posts controller, so books show [] there): [[52, 11.3437], [51, 11.2954]]
+Success: Activated 1 of 1 plugins.
+http snapshot added for 56 posts
+dormant: yes, relkit_settings: absent, the_content hook: none
+/posts/16 Island journey luggage little/shortcode: [12, 14, 17, 19, 21, 22] -> [12, 14, 17, 19, 22, 24]
+/posts/20 Python server commit little/content: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/custom: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/display: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/http: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/related: [[24, 33.801], [27, 29.7424], [26, 28.5821], [21, 27.646], [22, 27.646]] -> [[24, 33.801], [27, 29.7424], [26, 28.5821], [22, 27.646], [25, 27.646]]
+/posts/20 Python server commit little/related_posts_fn: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/rest: [[24, 33.801], [27, 29.7424], [26, 28.5821], [21, 27.646], [22, 27.646]] -> [[24, 33.801], [27, 29.7424], [26, 28.5821], [22, 27.646], [25, 27.646]]
+/posts/20 Python server commit little/shortcode_tpl: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/thumbs: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/widget: [24, 27, 26, 21, 22, 1, 24, 13, 35, 12] -> [24, 27, 26, 22, 25, 1, 24, 13, 35, 12]
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+dormant notice shown to admin: True | deactivate link present: True
+dormant notice shown to editor: False
+admin without nonce -> 403
+editor with admin nonce -> 403
+admin with nonce -> 200 | landed on settings with switched message: True
+active after switch: related-kit 
+import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1797248801}]
+http snapshot added for 56 posts
+-- diff YARPP vs Related Kit:
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
+/posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
+/posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
+/posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]
+/posts/53 Book Recipe 4/rest: [] -> [[54, 9.4191], [55, 9.3475]]
+/posts/54 Book Kitchen 5/rest: [] -> [[53, 9.4239], [55, 9.3475]]
+/posts/55 Book Garlic 6/rest: [] -> [[53, 9.4239], [54, 9.4191]]
+/posts/56 Book Journey 7/rest: [] -> [[58, 10.4393], [57, 10.3967]]
+/posts/57 Book Airport 8/rest: [] -> [[58, 10.4393], [56, 10.3541]]
+/posts/58 Book Passport 9/rest: [] -> [[57, 10.3967], [56, 10.3541]]
+Success: Uninstalled 1 of 1 plugins.
+http snapshot added for 56 posts
+-- diff YARPP vs Related Kit after YARPP uninstall:
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
+/posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
+/posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
+/posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]
+/posts/53 Book Recipe 4/rest: [] -> [[54, 9.4191], [55, 9.3475]]
+/posts/54 Book Kitchen 5/rest: [] -> [[53, 9.4239], [55, 9.3475]]
+/posts/55 Book Garlic 6/rest: [] -> [[53, 9.4239], [54, 9.4191]]
+/posts/56 Book Journey 7/rest: [] -> [[58, 10.4393], [57, 10.3967]]
+/posts/57 Book Airport 8/rest: [] -> [[58, 10.4393], [56, 10.3541]]
+/posts/58 Book Passport 9/rest: [] -> [[57, 10.3967], [56, 10.3541]]
+-- YARPP option keys changed by YARPP itself during stage 1 (its thumbnails template sets manually_using_thumbnails): ['manually_using_thumbnails']
+-- YARPP option unchanged from dormant stage to after the switch: True | yarpp_meta rows before/after switch: 1 1
+-- after uninstall: yarpp_meta rows 0 | _relkit_hide rows 1 | widget_yarpp_widget deleted | Related Kit widget copy present: True
+-- related lists that differ: 1, of which same scores in the same order (a tie broken differently; YARPP has no tie-breaker, Related Kit uses post ID): 1, other: []
+-- FULLTEXT indexes before/after: ['yarpp_content:post_content', 'yarpp_title:post_title'] ['yarpp_content:post_content', 'yarpp_title:post_title']
+-- debug.log lines written from the switch on (YARPP's own deprecation notices before it are not counted):
+(end of debug.log check; lines before activation: 112)

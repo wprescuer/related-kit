@@ -1,0 +1,70 @@
+PASS settings page renders with three tabs
+PASS settings labels are tied to their controls
+PASS editor cannot open the settings page
+PASS author cannot open the settings page
+PASS subscriber cannot open the settings page
+PASS saving the form unchanged keeps the imported settings
+PASS bad input is clamped or rejected
+PASS HTML settings are filtered (no script)
+PASS settings save with a bad nonce is refused
+PASS editor cannot save settings
+PASS settings restored
+PASS single post shows the related list with old and new classes
+PASS visitor sees the same posts as yarpp_get_related()
+PASS visitors do not see scores
+PASS admins see the score in an abbr
+PASS post flagged in YARPP shows no list
+PASS REST related-kit/v1 lists related posts with scores
+PASS REST yarpp/v1 alias returns the same
+PASS REST unknown id -> 404
+PASS REST draft as visitor -> 401
+PASS REST password post without password -> 401 (as YARPP)
+PASS REST password post with password -> 200
+PASS REST limit=0 -> 400
+PASS REST limit=21 -> 400
+PASS REST limit=abc -> 400
+PASS REST limit=2 returns 2
+PASS editor can switch the list off on a post
+PASS list is gone on that post
+PASS and back on
+PASS author cannot change another author's post
+PASS REST meta change with a bad nonce is refused
+PASS block preview renders in the editor
+PASS block output is a labelled section with a list
+PASS subscriber cannot use the block preview
+PASS thumbnail layout uses empty alt text on images
+PASS legacy YARPP block in content still renders
+PASS [yarpp] shortcode in content still renders
+PASS shortcode ignores bad limit and template path
+PASS shortcode with unknown reference prints only a comment
+PASS shortcode attribute HTML is escaped
+PASS clear cache empties the table
+PASS build cache works out a batch
+PASS tools with a bad nonce are refused
+PASS editor cannot use tools
+PASS unknown tool action -> 400
+PASS a new matching post enters an older post's list
+PASS an unpublished post leaves the list
+PASS re-published post is back
+PASS moving it to an excluded category removes it
+PASS deleted post leaves no cache rows
+PASS relevance query does not scan the posts table
+   EXPLAIN: <derived2>/ALL/None; p/eq_ref/PRIMARY; terms/ref/PRIMARY; wp_posts/fulltext/yarpp_content; wp_posts/fulltext/yarpp_title; wp_term_relationships/range/term_taxonomy_id; <union2,3,4>/ALL/None
+PASS import tab previews Contextual Related Posts settings
+PASS CRP import maps settings
+PASS CRP settings left unchanged
+PASS import log records both imports
+PASS missing indexes are explained on the settings screen
+PASS create indexes adds relkit_title and relkit_content
+PASS with Related Kit's own indexes the list equals YARPP's original list
+PASS compatibility can be switched off
+PASS with compatibility off, [yarpp] and yarpp/v1 are not provided
+PASS with compatibility off, output has no yarpp classes
+PASS compatibility back on
+PASS no new debug.log lines during the tests
+   wp plugin install --activate: exit 0, stdout tail "nstalled successfully.\nActivating 'yet-another-related-posts-plugin'...\nPlugin 'yet-another-related-posts-plugin' activated.\nSuccess: Installed 1 of 1 plugins.\n", stderr ''
+PASS YARPP can be installed and activated with WP-CLI while Related Kit is active
+PASS Related Kit is dormant once YARPP is active
+PASS YARPP can be activated from the Plugins screen while Related Kit is active
+
+66/66 passed

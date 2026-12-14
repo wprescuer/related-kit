@@ -1,0 +1,40 @@
+name: relkit-test
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["8095:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wproot:/var/www/html
+      - ../plugin/related-kit:/var/www/html/wp-content/plugins/related-kit:ro
+      - ../_input:/src:ro
+      - ./:/tests
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [wp]
+    user: "33:33"
+    entrypoint: ["sleep", "infinity"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wproot:/var/www/html
+      - ../plugin/related-kit:/var/www/html/wp-content/plugins/related-kit:ro
+      - ../_input:/src:ro
+      - ./:/tests
+volumes:
+  wproot:

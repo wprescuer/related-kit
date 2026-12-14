@@ -1,0 +1,168 @@
+Warning: Failed to create directory '/etc/X11/fs/.wp-cli/cache/': mkdir(): Permission denied.
+Success: WordPress downloaded.
+Success: WordPress installed successfully.
+Success: Installed 1 of 1 themes.
+seeded 40 posts
+posts rows after warm-up: 62
+== B: WordPress 6.4.5, PHP 7.4.33, DB 11.8.10-MariaDB-ubu2404
+Success: Installed 1 of 1 plugins.
+YARPP settings form posted: 200 saved
+Success: Updated custom field 'yarpp_meta'.
+Success: Added widget to sidebar.
+yarpp option: {'threshold': '2', 'limit': '5', 'rss_limit': '3', 'weight': {'title': 1, 'body': 1, 'tax': {'category': 3, 'post_tag': 1, 'genre': 1}}, 'require_tax': {'genre': 1}, 'exclude': '7', 'cross_relate': False, 'include_post_type': 'post,page,book', 'include_sticky_posts': 0, 'template': False, 'auto_display_post_types': ['post', 'book']}
+hidden post: 6
+http snapshot added for 56 posts
+YARPP REST over HTTP for book 50 (in-process snapshots reuse YARPP's first posts controller, so books show [] there): [[52, 11.3437], [51, 11.2954]]
+Success: Activated 1 of 1 plugins.
+http snapshot added for 56 posts
+dormant: yes, relkit_settings: absent, the_content hook: none
+/posts/16 Island journey luggage little/shortcode: [12, 14, 17, 19, 21, 22] -> [12, 14, 17, 19, 22, 24]
+/posts/20 Python server commit little/content: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/custom: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/display: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/http: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/related: [[24, 33.801], [27, 29.7424], [26, 28.5821], [21, 27.646], [22, 27.646]] -> [[24, 33.801], [27, 29.7424], [26, 28.5821], [22, 27.646], [25, 27.646]]
+/posts/20 Python server commit little/related_posts_fn: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/rest: [[24, 33.801], [27, 29.7424], [26, 28.5821], [21, 27.646], [22, 27.646]] -> [[24, 33.801], [27, 29.7424], [26, 28.5821], [22, 27.646], [25, 27.646]]
+/posts/20 Python server commit little/shortcode_tpl: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/thumbs: [24, 27, 26, 21, 22] -> [24, 27, 26, 22, 25]
+/posts/20 Python server commit little/widget: [24, 27, 26, 21, 22, 1, 24, 13, 35, 12] -> [24, 27, 26, 22, 25, 1, 24, 13, 35, 12]
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+dormant notice shown to admin: True | deactivate link present: True
+dormant notice shown to editor: False
+admin without nonce -> 403
+editor with admin nonce -> 403
+admin with nonce -> 200 | landed on settings with switched message: True
+active after switch: related-kit 
+import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1797248801}]
+http snapshot added for 56 posts
+-- diff YARPP vs Related Kit:
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
+/posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
+/posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
+/posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]
+/posts/53 Book Recipe 4/rest: [] -> [[54, 9.4191], [55, 9.3475]]
+/posts/54 Book Kitchen 5/rest: [] -> [[53, 9.4239], [55, 9.3475]]
+/posts/55 Book Garlic 6/rest: [] -> [[53, 9.4239], [54, 9.4191]]
+/posts/56 Book Journey 7/rest: [] -> [[58, 10.4393], [57, 10.3967]]
+/posts/57 Book Airport 8/rest: [] -> [[58, 10.4393], [56, 10.3541]]
+/posts/58 Book Passport 9/rest: [] -> [[57, 10.3967], [56, 10.3541]]
+Success: Uninstalled 1 of 1 plugins.
+http snapshot added for 56 posts
+-- diff YARPP vs Related Kit after YARPP uninstall:
+/posts/28 Garden flower bulbs first/content: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/custom: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/display: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/http: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/related: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/related_posts_fn: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/rest: [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [30, 26.8029]] -> [[32, 32.0489], [35, 28.4778], [34, 27.3175], [31, 27.2536], [29, 26.8029]]
+/posts/28 Garden flower bulbs first/shortcode_tpl: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/thumbs: [32, 35, 34, 31, 30] -> [32, 35, 34, 31, 29]
+/posts/28 Garden flower bulbs first/widget: [32, 35, 34, 31, 30, 1, 24, 13, 35, 12] -> [32, 35, 34, 31, 29, 1, 24, 13, 35, 12]
+/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
+/posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
+/posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
+/posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]
+/posts/53 Book Recipe 4/rest: [] -> [[54, 9.4191], [55, 9.3475]]
+/posts/54 Book Kitchen 5/rest: [] -> [[53, 9.4239], [55, 9.3475]]
+/posts/55 Book Garlic 6/rest: [] -> [[53, 9.4239], [54, 9.4191]]
+/posts/56 Book Journey 7/rest: [] -> [[58, 10.4393], [57, 10.3967]]
+/posts/57 Book Airport 8/rest: [] -> [[58, 10.4393], [56, 10.3541]]
+/posts/58 Book Passport 9/rest: [] -> [[57, 10.3967], [56, 10.3541]]
+-- YARPP option keys changed by YARPP itself during stage 1 (its thumbnails template sets manually_using_thumbnails): ['manually_using_thumbnails']
+-- YARPP option unchanged from dormant stage to after the switch: True | yarpp_meta rows before/after switch: 1 1
+-- after uninstall: yarpp_meta rows 0 | _relkit_hide rows 1 | widget_yarpp_widget deleted | Related Kit widget copy present: True
+-- related lists that differ: 1, of which same scores in the same order (a tie broken differently; YARPP has no tie-breaker, Related Kit uses post ID): 1, other: []
+-- FULLTEXT indexes before/after: ['yarpp_content:post_content', 'yarpp_title:post_title'] ['yarpp_content:post_content', 'yarpp_title:post_title']
+-- debug.log lines written from the switch on (YARPP's own deprecation notices before it are not counted):
+(end of debug.log check; lines before activation: 112)
+PASS settings page renders with three tabs
+PASS settings labels are tied to their controls
+PASS editor cannot open the settings page
+PASS author cannot open the settings page
+PASS subscriber cannot open the settings page
+PASS saving the form unchanged keeps the imported settings
+PASS bad input is clamped or rejected
+PASS HTML settings are filtered (no script)
+PASS settings save with a bad nonce is refused
+PASS editor cannot save settings
+PASS settings restored
+PASS single post shows the related list with old and new classes
+PASS visitor sees the same posts as yarpp_get_related()
+PASS visitors do not see scores
+PASS admins see the score in an abbr
+PASS post flagged in YARPP shows no list
+PASS REST related-kit/v1 lists related posts with scores
+PASS REST yarpp/v1 alias returns the same
+PASS REST unknown id -> 404
+PASS REST draft as visitor -> 401
+PASS REST password post without password -> 401 (as YARPP)
+PASS REST password post with password -> 200
+PASS REST limit=0 -> 400
+PASS REST limit=21 -> 400
+PASS REST limit=abc -> 400
+PASS REST limit=2 returns 2
+PASS editor can switch the list off on a post
+PASS list is gone on that post
+PASS and back on
+PASS author cannot change another author's post
+PASS REST meta change with a bad nonce is refused
+PASS block preview renders in the editor
+PASS block output is a labelled section with a list
+PASS subscriber cannot use the block preview
+PASS thumbnail layout uses empty alt text on images
+PASS legacy YARPP block in content still renders
+PASS [yarpp] shortcode in content still renders
+PASS shortcode ignores bad limit and template path
+PASS shortcode with unknown reference prints only a comment
+PASS shortcode attribute HTML is escaped
+PASS clear cache empties the table
+PASS build cache works out a batch
+PASS tools with a bad nonce are refused
+PASS editor cannot use tools
+PASS unknown tool action -> 400
+PASS a new matching post enters an older post's list
+PASS an unpublished post leaves the list
+PASS re-published post is back
+PASS moving it to an excluded category removes it
+PASS deleted post leaves no cache rows
+PASS relevance query does not scan the posts table
+   EXPLAIN: <derived2>/ALL/None; p/eq_ref/PRIMARY; terms/ref/PRIMARY; wp_posts/fulltext/yarpp_content; wp_posts/fulltext/yarpp_title; wp_term_relationships/range/term_taxonomy_id; <union2,3,4>/ALL/None
+PASS import tab previews Contextual Related Posts settings
+PASS CRP import maps settings
+PASS CRP settings left unchanged
+PASS import log records both imports
+PASS missing indexes are explained on the settings screen
+PASS create indexes adds relkit_title and relkit_content
+PASS with Related Kit's own indexes the list equals YARPP's original list
+PASS compatibility can be switched off
+PASS with compatibility off, [yarpp] and yarpp/v1 are not provided
+PASS with compatibility off, output has no yarpp classes
+PASS compatibility back on
+PASS no new debug.log lines during the tests
+   wp plugin install --activate: exit 0, stdout tail "nstalled successfully.\nActivating 'yet-another-related-posts-plugin'...\nPlugin 'yet-another-related-posts-plugin' activated.\nSuccess: Installed 1 of 1 plugins.\n", stderr ''
+PASS YARPP can be installed and activated with WP-CLI while Related Kit is active
+PASS Related Kit is dormant once YARPP is active
+PASS YARPP can be activated from the Plugins screen while Related Kit is active
+
+66/66 passed

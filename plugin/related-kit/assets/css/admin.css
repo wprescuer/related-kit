@@ -1,0 +1,40 @@
+/* Related Kit: settings screen. */
+
+.relkit-wrap .nav-tab-wrapper {
+	margin-bottom: 1em;
+}
+
+.relkit-fieldset {
+	margin: 1em 0;
+	padding: 0.5em 1em 1em;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.relkit-fieldset legend {
+	padding: 0 0.4em;
+	font-weight: 600;
+}
+
+.relkit-fieldset label {
+	display: inline-block;
+	margin: 0.3em 1.2em 0.3em 0;
+}
+
+.relkit-exclude-group {
+	max-height: 12em;
+	overflow: auto;
+	margin-bottom: 0.8em;
+}
+
+.relkit-inline-form {
+	display: inline-block;
+	margin: 0 0.5em 0.5em 0;
+}
+
+.relkit-wrap input:focus-visible,
+.relkit-wrap select:focus-visible,
+.relkit-wrap a:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
