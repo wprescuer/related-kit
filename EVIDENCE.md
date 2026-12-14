@@ -151,16 +151,17 @@ They run over HTTP as real logged-in users (admin, editor, author, subscriber) a
 
 `wp plugin check related-kit --categories=plugin_repo,security` (via `pc.sh`) with Plugin Check 2.2.0 gave **0 errors, 0 warnings** (`results/A-plugin-check.txt`). It also gave "No errors found" with `--include-low-severity-errors`.
 
-Earlier runs had flagged items, which were fixed in code rather than hidden:
+This clean result depends on inline suppressions. The plugin has **51 `phpcs:ignore`/`phpcs:disable` lines covering 18 sniff codes**, each naming its sniff and giving a reason. An earlier version of this file said "two sniffs are suppressed". That was wrong: it counted only the two suppressions added in the last fix round, below. All 51 are listed and explained, by category, in `REVIEW-NOTES.md`.
 
-- The `recent` date filter now uses literal SQL per unit.
-- Dropping an index uses `$wpdb->prepare( 'ALTER TABLE %i DROP INDEX %i' )`.
-- A redundant core-filter call was removed from the shortcode.
+In the last fix round, Plugin Check had flagged 2 errors and 4 warnings. They were handled like this:
 
-Two sniffs are suppressed with an inline justification:
-
-- `PluginCheck.Security.DirectDB.UnescapedDBParameter` on the assembled relevance query in `class-relkit-engine.php`. Every fragment of it is built with `$wpdb->prepare()`, `absint()` or a fixed string.
-- `WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber` on one `prepare()` in `class-relkit-cache.php`, whose `IN (%s,…)` placeholder list is built to the length of the replacements array.
+- Fixed in code:
+  - the `recent` date filter now uses literal SQL per unit;
+  - dropping an index uses `$wpdb->prepare( 'ALTER TABLE %i DROP INDEX %i' )`;
+  - a redundant core-filter call was removed from the shortcode.
+- Suppressed with a justification:
+  - `PluginCheck.Security.DirectDB.UnescapedDBParameter` on the assembled relevance query (`class-relkit-engine.php`). Every fragment of it is built with `$wpdb->prepare()`, `absint()` or a fixed string.
+  - `WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber` on one `prepare()` in `class-relkit-cache.php`, whose `IN (%s,…)` placeholder list is built to the length of the replacements array.
 
 ## 4. Browser UI (built-in browser of the Claude desktop app, Chromium, site A, logged in as admin)
 
