@@ -183,6 +183,35 @@ class RelKit_Widget_Yarpp extends WP_Widget {
 	}
 
 	/**
+	 * Clean widget settings copied from YARPP, value by value.
+	 *
+	 * @param array $instances The stored option: instances by number, plus "_multiwidget".
+	 * @return array
+	 */
+	public static function clean_instances( array $instances ) {
+		$out = array();
+		foreach ( $instances as $number => $instance ) {
+			if ( '_multiwidget' === $number ) {
+				$out[ $number ] = (int) $instance;
+				continue;
+			}
+			if ( ! is_int( $number ) || ! is_array( $instance ) ) {
+				continue;
+			}
+			$out[ $number ] = array();
+			foreach ( $instance as $key => $value ) {
+				if ( is_string( $value ) ) {
+					$value = in_array( $key, array( 'title', 'heading', 'thumbnails_heading' ), true ) ? wp_kses_post( $value ) : sanitize_text_field( $value );
+				} elseif ( ! is_scalar( $value ) ) {
+					continue;
+				}
+				$out[ $number ][ sanitize_key( $key ) ] = $value;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Heading as YARPP chose it.
 	 *
 	 * @param array $instance Settings.
@@ -222,7 +251,7 @@ class RelKit_Widget_Yarpp extends WP_Widget {
 			$instance['template'] = false;
 		}
 		$instance['heading'] = $this->heading( $instance );
-		$heading             = apply_filters( 'widget_title', $instance['heading'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+		$heading             = apply_filters( 'widget_title', $instance['heading'], $instance, $this->id_base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
 		$display             = array(
 			'domain'   => 'widget',
 			'template' => $instance['template'],

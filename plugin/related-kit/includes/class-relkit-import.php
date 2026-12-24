@@ -86,15 +86,17 @@ class RelKit_Import {
 		global $wpdb;
 		$like = '%' . $wpdb->esc_like( 's:27:"yarpp_display_for_this_post";i:0;' ) . '%';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one-off import read.
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = 'yarpp_meta' AND meta_value LIKE %s", $like ), ARRAY_A );
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'yarpp_meta' AND meta_value LIKE %s", $like ) );
 		$ids  = array();
-		foreach ( $rows as $row ) {
-			$value = maybe_unserialize( $row['meta_value'] );
-			if ( is_array( $value ) && isset( $value['yarpp_display_for_this_post'] ) && 0 === (int) $value['yarpp_display_for_this_post'] ) {
-				$ids[] = (int) $row['post_id'];
+		foreach ( array_map( 'intval', $rows ) as $id ) {
+			foreach ( (array) get_post_meta( $id, 'yarpp_meta', false ) as $value ) {
+				if ( is_array( $value ) && isset( $value['yarpp_display_for_this_post'] ) && 0 === (int) $value['yarpp_display_for_this_post'] ) {
+					$ids[] = $id;
+					break;
+				}
 			}
 		}
-		return array_values( array_unique( $ids ) );
+		return $ids;
 	}
 
 	/**
@@ -139,7 +141,7 @@ class RelKit_Import {
 		if ( RelKit_Settings::exists() ) {
 			RelKit_Settings::update( $mapped );
 		} else {
-			add_option( RelKit_Settings::OPTION, array_merge( RelKit_Settings::defaults(), RelKit_Settings::coerce( array_intersect_key( $mapped, RelKit_Settings::defaults() ) ) ) );
+			add_option( RelKit_Settings::OPTION, array_merge( RelKit_Settings::defaults(), RelKit_Settings::clean( $mapped ) ) );
 			RelKit_Settings::reset_cache();
 		}
 
@@ -153,7 +155,7 @@ class RelKit_Import {
 		$existing = get_option( RelKit_Widget_Yarpp::OPTION, array() );
 		$has_own  = is_array( $existing ) && array_filter( array_keys( $existing ), 'is_int' );
 		if ( is_array( $widgets ) && ( ! $auto || ! $has_own ) ) {
-			update_option( RelKit_Widget_Yarpp::OPTION, $widgets );
+			update_option( RelKit_Widget_Yarpp::OPTION, RelKit_Widget_Yarpp::clean_instances( $widgets ) );
 			$copied = self::yarpp_widget_count();
 		}
 
@@ -234,6 +236,7 @@ class RelKit_Import {
 					$tt[] = (int) $term->term_taxonomy_id;
 				}
 			}
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- a settings key (term IDs), not a query argument.
 			$o['exclude'] = implode( ',', $tt );
 		}
 		return $o;

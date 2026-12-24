@@ -252,6 +252,26 @@ cli('option', 'update', 'relkit_settings', json.dumps(snapshot_before_crp), '--f
 cli('option', 'delete', 'crp_settings')
 check('import log records both imports', [e['source'] for e in json.loads(cli('option', 'get', 'relkit_import_log', '--format=json'))] == ['yarpp', 'crp'])
 
+# Imported values are cleaned one by one, whatever the other plugin stored.
+cleaned = php('''
+$keep = array( get_option( "relkit_settings" ), get_option( "widget_relkit_yarpp_compat" ), get_option( "relkit_import_log" ) );
+update_option( "yarpp", array( "before_related" => "<h3 onclick=\\"x()\\">Hi</h3><script>alert(1)</script><ol>", "no_results" => array( "x" ), "thumbnails_default" => "javascript:alert(1)", "order" => "score DESC; DROP TABLE x", "template" => "../../wp-config.php", "recent" => "3 month<b>", "exclude" => "5,x,7", "include_post_type" => "post,<b>page</b>", "weight" => array( "title" => "2", "body" => "x", "evil" => 1, "tax" => array( "category" => "3", "post_tag" => "<b>" ) ), "limit" => "6" ) );
+update_option( "widget_yarpp_widget", array( 2 => array( "title" => "A<script>alert(1)</script>", "template" => false, "bad" => array( 1 ) ), "_multiwidget" => 1 ) );
+RelKit_Import::import_yarpp( false );
+$out = array( get_option( "relkit_settings" ), get_option( "widget_relkit_yarpp_compat" ), $keep[0]["order"], $keep[0]["no_results"] );
+update_option( "relkit_settings", $keep[0] );
+false === $keep[1] ? delete_option( "widget_relkit_yarpp_compat" ) : update_option( "widget_relkit_yarpp_compat", $keep[1] );
+update_option( "relkit_import_log", $keep[2] );
+delete_option( "yarpp" );
+delete_option( "widget_yarpp_widget" );
+RelKit_Cache::flush();
+echo wp_json_encode( $out );
+''')
+cs, cw = cleaned[0], cleaned[1]
+check('imported settings are cleaned value by value', '<script' not in cs['before_related'] and 'onclick' not in cs['before_related'] and '<h3>Hi</h3>' in cs['before_related'] and cs['no_results'] == cleaned[3] and cs['thumbnails_default'] == '' and cs['order'] == cleaned[2] and '/' not in cs['template'] and cs['recent'] == '3 day' and cs['exclude'] == '5,7' and '<' not in cs['include_post_type'] and cs['weight'] == {'title': 2, 'tax': {'category': 3}} and cs['limit'] == 6, {k: cs[k] for k in ('before_related', 'no_results', 'thumbnails_default', 'order', 'template', 'recent', 'exclude', 'include_post_type', 'weight', 'limit')})
+check('imported widgets are cleaned value by value', cw['2'] in ({'title': 'A', 'template': False}, {'title': 'Aalert(1)', 'template': False}) and cw['_multiwidget'] == 1, cw)
+check('settings are back after the import test', settings()['limit'] == snapshot_before_crp['limit'])
+
 # ------------------------------------------------------------ search indexes
 cli('db', 'query', "ALTER TABLE wp_posts DROP INDEX yarpp_title, DROP INDEX yarpp_content")
 php("RelKit_Engine::fulltext( true ); RelKit_Cache::flush(); echo 1;")

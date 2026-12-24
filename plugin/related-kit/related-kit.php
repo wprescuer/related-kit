@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       Related Kit
- * Plugin URI:        https://aamirkhan.one/
  * Description:       Related posts by title, content and taxonomy relevance, with a block, shortcode, widget and REST endpoint. Drop-in switch from YARPP.
  * Version:           1.0.0
  * Requires at least: 6.4

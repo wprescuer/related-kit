@@ -2,36 +2,39 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T09:38:50+00:00\n"
 "Project-Id-Version: Related Kit 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/related-kit\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T11:26:17+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: related-kit\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
+#: related-kit.php:3
 #: includes/class-relkit-admin.php:55
 #: includes/class-relkit-admin.php:140
 #: includes/class-relkit-widget.php:50
 msgid "Related Kit"
 msgstr ""
 
-#. Plugin URI of the plugin
-#. Author URI of the plugin
-msgid "https://aamirkhan.one/"
-msgstr ""
-
 #. Description of the plugin
+#: related-kit.php:4
 msgid "Related posts by title, content and taxonomy relevance, with a block, shortcode, widget and REST endpoint. Drop-in switch from YARPP."
 msgstr ""
 
 #. Author of the plugin
+#: related-kit.php:8
 msgid "Aamir Khan"
+msgstr ""
+
+#. Author URI of the plugin
+#: related-kit.php:9
+msgid "https://aamirkhan.one/"
 msgstr ""
 
 #: includes/class-relkit-admin.php:73
@@ -41,6 +44,7 @@ msgstr ""
 
 #. translators: 1: number of hidden-post flags, 2: number of widgets
 #: includes/class-relkit-admin.php:107
+#, php-format
 msgid "Related Kit took over the settings of YARPP, %1$d per-post \"do not show\" choices and %2$d widgets. YARPP's own data was not changed."
 msgstr ""
 
@@ -312,6 +316,7 @@ msgstr ""
 
 #. translators: %d: number of settings
 #: includes/class-relkit-admin.php:435
+#, php-format
 msgid "%d setting differs from the current one"
 msgid_plural "%d settings differ from the current ones"
 msgstr[0] ""
@@ -319,6 +324,7 @@ msgstr[1] ""
 
 #. translators: %d: number of posts
 #: includes/class-relkit-admin.php:437
+#, php-format
 msgid "%d post with the list switched off"
 msgid_plural "%d posts with the list switched off"
 msgstr[0] ""
@@ -326,6 +332,7 @@ msgstr[1] ""
 
 #. translators: %d: number of widgets
 #: includes/class-relkit-admin.php:439
+#, php-format
 msgid "%d widget"
 msgid_plural "%d widgets"
 msgstr[0] ""
@@ -377,6 +384,7 @@ msgstr ""
 
 #. translators: 1: number of posts, 2: number of related pairs
 #: includes/class-relkit-admin.php:483
+#, php-format
 msgid "Related posts are stored for %1$d posts (%2$d links). Lists are rebuilt automatically when posts are published, changed, re-categorised or removed."
 msgstr ""
 
@@ -398,10 +406,10 @@ msgstr ""
 
 #. translators: %s: index name or "missing"
 #: includes/class-relkit-admin.php:490
+#, php-format
 msgid "Titles: %s"
 msgstr ""
 
-#. translators: %s: index name or "missing"
 #: includes/class-relkit-admin.php:490
 #: includes/class-relkit-admin.php:492
 msgid "missing"
@@ -409,6 +417,7 @@ msgstr ""
 
 #. translators: %s: index name or "missing"
 #: includes/class-relkit-admin.php:492
+#, php-format
 msgid "Content: %s"
 msgstr ""
 
@@ -469,7 +478,7 @@ msgid "Related posts (from YARPP)"
 msgstr ""
 
 #: includes/class-relkit-block.php:119
-#: includes/class-relkit-widget.php:192
+#: includes/class-relkit-widget.php:221
 msgid "You may also like"
 msgstr ""
 
@@ -486,19 +495,19 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-relkit-guard.php:59
+#: includes/class-relkit-guard.php:105
 msgid "Related Kit is paused."
 msgstr ""
 
-#: includes/class-relkit-guard.php:60
+#: includes/class-relkit-guard.php:106
 msgid "YARPP (Yet Another Related Posts Plugin) is active, so Related Kit does nothing to avoid showing related posts twice. Deactivate YARPP to switch: its settings, per-post choices and widgets are copied automatically and its own data is left untouched."
 msgstr ""
 
-#: includes/class-relkit-guard.php:64
+#: includes/class-relkit-guard.php:110
 msgid "Deactivate YARPP and switch to Related Kit"
 msgstr ""
 
-#: includes/class-relkit-guard.php:74
+#: includes/class-relkit-guard.php:120
 msgid "You are not allowed to deactivate plugins."
 msgstr ""
 
@@ -516,11 +525,13 @@ msgstr ""
 
 #. translators: %s: template name from the theme file header
 #: includes/class-relkit-render.php:208
+#, php-format
 msgid "Theme template: %s"
 msgstr ""
 
 #. translators: %s: relevance score
 #: includes/class-relkit-render.php:537
+#, php-format
 msgid "%s is the relevance score between this post and the related post. Only administrators see it."
 msgstr ""
 
@@ -614,7 +625,7 @@ msgid "Number of posts (0 = from settings):"
 msgstr ""
 
 #: includes/class-relkit-widget.php:138
-#: includes/class-relkit-widget.php:272
+#: includes/class-relkit-widget.php:301
 msgid "Layout:"
 msgstr ""
 
@@ -626,11 +637,11 @@ msgstr ""
 msgid "Existing YARPP widget, now rendered by Related Kit."
 msgstr ""
 
-#: includes/class-relkit-widget.php:266
+#: includes/class-relkit-widget.php:295
 msgid "This widget was added with YARPP and is now shown by Related Kit."
 msgstr ""
 
-#: includes/class-relkit-widget.php:268
+#: includes/class-relkit-widget.php:297
 msgid "Heading:"
 msgstr ""
 

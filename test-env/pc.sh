@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Run Plugin Check (plugin_repo + security categories) and summarize.
+# Run Plugin Check (all categories) and summarize.
 export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")"
-docker compose -f docker-compose.test.yml exec -T cli wp --path=/var/www/html plugin check related-kit --format=json --categories=plugin_repo,security > pc-raw.json 2>&1
+docker compose -f docker-compose.test.yml exec -T cli wp --path=/var/www/html plugin check related-kit --format=json > pc-raw.json 2>&1
 python -I - "$@" <<'EOF'
 import json,collections,sys
 txt=open('pc-raw.json',encoding='utf-8',errors='replace').read()
+if 'Success: Checks complete' not in txt and 'FILE:' not in txt:
+    sys.exit('PLUGIN CHECK DID NOT RUN: '+txt.strip()[:300])
 c=collections.Counter(); rows=[]; cur=None
 for line in txt.splitlines():
     if line.startswith('FILE:'): cur=line[5:].strip(); continue

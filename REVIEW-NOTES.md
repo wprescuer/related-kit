@@ -4,8 +4,8 @@ These notes are kept in the source repository only, not in the plugin zip. They 
 
 ## Summary
 
-- Plugin Check 2.2.0 (`--categories=plugin_repo,security`) reports 0 errors and 0 warnings, also with `--include-low-severity-errors`. See `EVIDENCE.md` §3.
-- That result depends on **51 inline suppression lines** (50 `phpcs:ignore` and one `phpcs:disable`/`enable` pair) covering **18 sniff codes**, in 11 of the plugin's PHP files.
+- Plugin Check 2.2.0, all categories (as the Tools › Plugin Check screen runs it), reports 0 errors and 0 warnings. See `EVIDENCE.md` §3.
+- That result depends on **54 inline suppression lines** (50 `phpcs:ignore` and four `phpcs:disable`) covering **19 sniff codes**, in 11 of the plugin's PHP files.
 - Every suppression names the exact sniff and gives its reason after ` -- ` on the same line. None is a blanket `phpcs:ignore` without a sniff code, and there is no `phpcs:ignoreFile`.
 - To list them: `grep -rn "phpcs:" plugin/related-kit --include=*.php`.
 
@@ -20,9 +20,9 @@ These notes are kept in the source repository only, not in the plugin zip. They 
   - `class-relkit-plugin.php`: 86
   - `class-relkit-render.php`: 37, 67, 81, 352, 651
   - `class-relkit-rest.php`: 35
-  - `class-relkit-widget.php`: 87, 225
+  - `class-relkit-widget.php`: 87, 254
 - 13 of these lines fire YARPP's public filters, so that themes and snippets written for YARPP keep working after the switch: `yarpp_map_post_types`, `yarpp_post_ids_to_exclude`, `yarpp_title_keywords`, `yarpp_body_keywords`, `yarpp_keywords_overused_words`, `yarpp_extract_keywords`, `yarpp_add_image_size`, `yarpp_content_priority`, `yarpp_enqueue_related_style`, `yarpp_enqueue_thumbnails_style`, `yarpp_results`, `noyarpp` and `yarpp_rest_api_get_related_posts_args_limit_maximum`.
-- The other 3 are WordPress core filters that the sniff flags as well: `the_content` (`class-relkit-engine.php`:514, used to get the filtered body for keyword extraction, as YARPP does) and `widget_title` (`class-relkit-widget.php`:87 and 225).
+- The other 3 are WordPress core filters that the sniff flags as well: `the_content` (`class-relkit-engine.php`:514, used to get the filtered body for keyword extraction, as YARPP does) and `widget_title` (`class-relkit-widget.php`:87 and 254, called with core's three arguments).
 - Each YARPP filter call sits next to Related Kit's own `relkit_` filter, and runs only while the compatibility setting is on (`RelKit_Plugin::compat()`), which can be turned off on the settings screen.
 - Related, `WordPress.NamingConventions.PrefixAllGlobals` in `compat-yarpp.php`:10. That file declares YARPP's public functions (`yarpp_related()`, `related_posts()`, `the_score()` …) on purpose. It is loaded only when compatibility is on and YARPP is not loaded. During a request that activates YARPP, Related Kit stays dormant, so the names never clash (`RelKit_Guard::yarpp_being_activated()`).
 
@@ -67,10 +67,10 @@ YARPP's own indexes and tables are never altered or dropped.
 
 `WordPress.Security.EscapeOutput.OutputNotEscaped`
 
-- `class-relkit-widget.php`: 88, 90, 92, 93, 237. These are `$args['before_widget']`, `before_title`, `after_title` and `after_widget`, the theme's own widget markup, printed as every core widget prints it. The title inside it is escaped. The list comes from `RelKit_Render`.
+- `class-relkit-widget.php`: 88, 90, 92, 93, 266. These are `$args['before_widget']`, `before_title`, `after_title` and `after_widget`, the theme's own widget markup, printed as every core widget prints it. The title inside it is escaped. The list comes from `RelKit_Render`.
 - `class-relkit-render.php`:437 and 719: HTML built by the render class.
   - Titles and links inside it are escaped where they are built.
-  - The wrapper snippets (`before_related`, `before_title` …) are admin settings, saved through `wp_kses_post()` in the settings sanitize callback.
+  - The wrapper snippets (`before_related`, `before_title` …) are admin settings, saved through `wp_kses_post()`: by the settings sanitize callback, and by `RelKit_Settings::clean()` for values imported from YARPP or Contextual Related Posts.
 - `class-relkit-admin.php`:219: a fixed attribute string from the same class.
 
 ### 6. Nonce verification on read-only input (4 lines)
@@ -78,12 +78,18 @@ YARPP's own indexes and tables are never altered or dropped.
 `WordPress.Security.NonceVerification.Recommended` / `Missing`
 
 - `class-relkit-admin.php`:130 (which tab to show) and 162 (a message code, mapped to fixed strings).
-- `class-relkit-settings.php`:327: it only checks whether the request is an `options.php` post. `options.php` has already verified the nonce.
+- `class-relkit-settings.php`:408: it only checks whether the request is an `options.php` post. `options.php` has already verified the nonce.
 - `class-relkit-guard.php`:44–55 (`phpcs:disable` / `enable`): it reads the name of the plugin being activated to decide whether to stay dormant. Nothing is changed there, and WordPress core verifies the activation's capability and nonce.
 
 The two state-changing handlers (`admin-post.php?action=relkit_tools` and `relkit_deactivate_conflict`) do check the capability and call `check_admin_referer()`.
 
-### 7. Others (5 lines)
+### 7. Settings key named "exclude" (3 lines)
+
+`WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude`
+
+- `class-relkit-settings.php`: 81 and 530, `class-relkit-import.php`: 239. The sniff looks for the `exclude` argument of `get_posts()`. Here `exclude` is the name of a setting (excluded term IDs), kept from YARPP so that its settings can be copied. No query receives it as an argument.
+
+### 8. Others (5 lines)
 
 - `WordPress.WP.GlobalVariablesOverride.Prohibited`, `class-relkit-render.php`: 424, 431, 433. While a template runs, the global `$wp_query` / `$post` are swapped for the related-posts loop, as YARPP does, so that `the_title()` and the like work in theme templates. They are restored straight after.
 - `WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase`, `class-relkit-render.php`:507: `$reference_ID` is the variable name existing YARPP templates use.

@@ -1,11 +1,22 @@
 # Related Kit 1.0.0: test evidence
 
-This file lists only what was actually run, on 2026-12-14, on the development machine: Windows 11, Docker Engine 29.6.2, Python 3.13.14. Raw output is in `test-env/results/`. The final runs used the plugin code that is in `dist/related-kit.zip`.
+This file lists only what was actually run, on 2026-12-14 and 2026-12-24, on the development machine: Windows 11, Docker Engine 29.6.2, Python 3.13.14. Raw output is in `test-env/results/`. The final runs used the plugin code that is in `dist/related-kit.zip`.
 
 ## Deliverable
 
-- `dist/related-kit.zip`: 73,277 bytes, 38 files, top folder `related-kit/`.
-- sha256 `ec9d5175c1be17f948cb3084a8074919c2e82a1a408d26ccb574009c281cf82b`. Built with `python -I build-zip.py`, which uses sorted entries and fixed timestamps, so the same sources give the same hash (two builds gave the same value).
+- `dist/related-kit.zip`: 74,274 bytes, 38 files, top folder `related-kit/`.
+- sha256 `afed084709cea0a590d771fd6625d9b8e863e46b8678019907afc454e499102e`. Built with `python -I build-zip.py`, which uses sorted entries and fixed timestamps, so the same sources give the same hash (two builds gave the same value).
+
+## Pre-submission update, 2026-12-24
+
+Changes after a WordPress.org review of a sister plugin, and a Plugin Check run with all categories:
+
+- Values imported from YARPP and Contextual Related Posts, and values set through the compatibility functions, are now cleaned key by key (`RelKit_Settings::clean()`, `RelKit_Widget_Yarpp::clean_instances()`). Before, YARPP's stored values were copied as they were.
+- The YARPP widget passes core's three arguments to `widget_title`. The thumbnails heading is filtered with `wp_kses_post()` where it is printed.
+- The `Plugin URI` header was removed, because it was the same as the `Author URI`.
+- `pc.sh` now runs all categories and fails loudly when Plugin Check did not run. The earlier `plugin_repo,security` runs did not show 3 warnings about a settings key named `exclude`. Those lines are now annotated, see `REVIEW-NOTES.md` §7.
+
+Both environments were rebuilt from scratch and every scripted suite was run again on this code: **69/69 passed** on A and on B, and Plugin Check with all categories gave **0 errors, 0 warnings**. Three of the 69 checks are new and cover the import cleaning. On A, the first run of the new widget check failed because it expected WordPress 6.4's wording of a stripped `<script>`; WordPress 7.2 removes the script's content too. The check was corrected and A was run again in full. The browser checks in §4 were not repeated.
 
 ## Environments
 
@@ -88,8 +99,8 @@ The remaining differences, all explained:
 
 ## 2. Functional tests (`functional_tests.py`)
 
-- A: **66/66 passed** (`results/A-functional.txt`).
-- B: **66/66 passed** (`results/B-functional.txt`).
+- A: **69/69 passed** (`results/A-functional.txt`).
+- B: **69/69 passed** (`results/B-functional.txt`).
 
 They run over HTTP as real logged-in users (admin, editor, author, subscriber) after the switch. They cover:
 
@@ -149,9 +160,9 @@ They run over HTTP as real logged-in users (admin, editor, author, subscriber) a
 
 ## 3. Plugin Check (A)
 
-`wp plugin check related-kit --categories=plugin_repo,security` (via `pc.sh`) with Plugin Check 2.2.0 gave **0 errors, 0 warnings** (`results/A-plugin-check.txt`). It also gave "No errors found" with `--include-low-severity-errors`.
+`wp plugin check related-kit` with all categories (via `pc.sh`) and Plugin Check 2.2.0 gave **0 errors, 0 warnings** (`results/A-plugin-check.txt`).
 
-This clean result depends on inline suppressions. The plugin has **51 `phpcs:ignore`/`phpcs:disable` lines covering 18 sniff codes**, each naming its sniff and giving a reason. An earlier version of this file said "two sniffs are suppressed". That was wrong: it counted only the two suppressions added in the last fix round, below. All 51 are listed and explained, by category, in `REVIEW-NOTES.md`.
+This clean result depends on inline suppressions. The plugin has **54 `phpcs:ignore`/`phpcs:disable` lines covering 19 sniff codes**, each naming its sniff and giving a reason. An earlier version of this file said "two sniffs are suppressed". That was wrong: it counted only the two suppressions added in the last fix round, below. All 54 are listed and explained, by category, in `REVIEW-NOTES.md`.
 
 In the last fix round, Plugin Check had flagged 2 errors and 4 warnings. They were handled like this:
 

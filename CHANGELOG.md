@@ -20,6 +20,7 @@ First release. Forked from YARPP – Yet Another Related Posts Plugin 5.30.11, o
 - Filters with the `relkit_` prefix, including `relkit_capability`, `relkit_is_dormant`, `relkit_results`, `relkit_post_ids_to_exclude`, `relkit_map_post_types`, `relkit_hide`, `relkit_stopwords` and `relkit_cache_max_age`.
 
 ### Changed (compared with YARPP 5.30.11)
+- Settings and widgets copied from other plugins are cleaned value by value, so scripts or event attributes stored in them are not carried over.
 - Candidate rows are restricted before scoring: only posts sharing a term with the reference post, or matching its words through the FULLTEXT index, are scored. YARPP joins and groups the whole posts table for every uncached list. With non-negative weights (the only ones YARPP's settings screen offers) the result is the same; a negative weight falls back to the full query.
 - Ties in score are ordered by post ID, so lists are stable between requests.
 - Cache invalidation: publishing, editing terms of, unpublishing or deleting a post clears its own list, every list that contains it, and the lists of the posts it now relates to. In YARPP a new post does not appear in older posts' lists until their cache entries are cleared.

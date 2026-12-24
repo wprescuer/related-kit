@@ -18,11 +18,9 @@ admin without nonce -> 403
 editor with admin nonce -> 403
 admin with nonce -> 200 | landed on settings with switched message: True
 active after switch: related-kit 
-import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1797249002}]
+import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1798104973}]
 http snapshot added for 56 posts
 -- diff YARPP vs Related Kit:
-/posts/32 Harvest garden flower guide/shortcode: [29, 30, 35, 34, 31, 24] -> [29, 30, 35, 34, 31, 20]
-/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
 /posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
 /posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
 /posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]
@@ -35,8 +33,6 @@ http snapshot added for 56 posts
 Success: Uninstalled 1 of 1 plugins.
 http snapshot added for 56 posts
 -- diff YARPP vs Related Kit after YARPP uninstall:
-/posts/32 Harvest garden flower guide/shortcode: [29, 30, 35, 34, 31, 24] -> [29, 30, 35, 34, 31, 20]
-/posts/35 Bulbs pruning planting lessons/shortcode: [31, 30, 29, 32, 34, 24] -> [31, 30, 29, 32, 34, 20]
 /posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]
 /posts/51 Book Galaxy 2/rest: [] -> [[52, 11.3437], [50, 11.247]]
 /posts/52 Book Planet 3/rest: [] -> [[51, 11.2954], [50, 11.247]]

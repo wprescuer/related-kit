@@ -54,6 +54,9 @@ PASS import tab previews Contextual Related Posts settings
 PASS CRP import maps settings
 PASS CRP settings left unchanged
 PASS import log records both imports
+PASS imported settings are cleaned value by value
+PASS imported widgets are cleaned value by value
+PASS settings are back after the import test
 PASS missing indexes are explained on the settings screen
 PASS create indexes adds relkit_title and relkit_content
 PASS with Related Kit's own indexes the list equals YARPP's original list
@@ -67,4 +70,4 @@ PASS YARPP can be installed and activated with WP-CLI while Related Kit is activ
 PASS Related Kit is dormant once YARPP is active
 PASS YARPP can be activated from the Plugins screen while Related Kit is active
 
-66/66 passed
+69/69 passed

@@ -564,7 +564,7 @@ class RelKit_Render {
 		$heading = isset( $args['heading'] ) ? $args['heading'] : $o['thumbnails_heading'];
 		$default = $o['thumbnails_default'] ? $o['thumbnails_default'] : get_header_image();
 		$dim     = self::thumbnail_dimensions();
-		$out     = '<h3>' . $heading . '</h3>' . "\n";
+		$out     = '<h3>' . wp_kses_post( $heading ) . '</h3>' . "\n";
 		if ( have_posts() ) {
 			$out .= '<div class="' . esc_attr( self::cls( 'thumbnails-horizontal' ) ) . '">' . "\n";
 			while ( have_posts() ) {

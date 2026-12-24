@@ -78,7 +78,7 @@ class RelKit_Settings {
 			'include_sticky_posts'                => true,
 			'rss_display'                         => false,
 			'rss_excerpt_display'                 => true,
-			'exclude'                             => '',
+			'exclude'                             => '', // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- a settings key (term IDs), not a query argument.
 			'include_post_type'                   => implode( ',', array_keys( get_post_types( array() ) ) ),
 			'weight'                              => array(
 				'title' => 0,
@@ -158,11 +158,11 @@ class RelKit_Settings {
 	/**
 	 * Merge values into the settings and save. Flushes the relevance cache when scoring changes.
 	 *
-	 * @param array $values Values (already sanitised).
+	 * @param array $values Values. Every one is cleaned by clean() before it is saved.
 	 */
 	public static function update( array $values ) {
 		$old = self::get();
-		$new = array_merge( $old, self::coerce( array_intersect_key( $values, self::defaults() ) ) );
+		$new = array_merge( $old, self::clean( array_intersect_key( $values, self::defaults() ) ) );
 		update_option( self::OPTION, $new );
 		self::$cache = null;
 		self::maybe_flush( $old, $new );
@@ -241,6 +241,87 @@ class RelKit_Settings {
 			}
 		}
 		return $values;
+	}
+
+	/**
+	 * Clean values that did not come from the settings form (imports from other plugins, the
+	 * compatibility setters). Each known key is sanitised for the way it is used later.
+	 *
+	 * @param array $values Known settings keys only.
+	 * @return array
+	 */
+	public static function clean( array $values ) {
+		$html = array( 'before_title', 'after_title', 'before_post', 'after_post', 'before_related', 'after_related', 'no_results', 'rss_before_title', 'rss_after_title', 'rss_before_post', 'rss_after_post', 'rss_before_related', 'rss_after_related', 'rss_no_results', 'thumbnails_heading', 'rss_thumbnails_heading' );
+		$out  = array();
+		foreach ( self::coerce( array_intersect_key( $values, self::defaults() ) ) as $key => $value ) {
+			if ( in_array( $key, $html, true ) ) {
+				if ( ! is_scalar( $value ) ) {
+					continue;
+				}
+				$value = wp_kses_post( (string) $value );
+			} elseif ( 'thumbnails_default' === $key || 'rss_thumbnails_default' === $key ) {
+				if ( ! is_scalar( $value ) ) {
+					continue;
+				}
+				$value = esc_url_raw( (string) $value );
+			} elseif ( 'order' === $key || 'rss_order' === $key ) {
+				if ( ! is_string( $value ) || ! preg_match( '/^[a-z_]+( (asc|desc))?$/i', $value ) ) {
+					continue;
+				}
+			} elseif ( 'template' === $key || 'rss_template' === $key ) {
+				$value = is_string( $value ) && '' !== $value ? sanitize_file_name( $value ) : false;
+			} elseif ( 'recent' === $key ) {
+				$recent = self::parse_recent( $value );
+				$value  = $recent ? $recent[0] . ' ' . $recent[1] : false;
+			} elseif ( 'include_post_type' === $key ) {
+				$value = implode( ',', array_filter( array_map( 'sanitize_key', array_filter( wp_parse_list( $value ), 'is_scalar' ) ) ) );
+			} elseif ( 'auto_display_post_types' === $key ) {
+				$value = array_values( array_filter( array_map( 'sanitize_key', array_filter( (array) $value, 'is_scalar' ) ) ) );
+			} elseif ( 'exclude' === $key ) {
+				$value = implode( ',', array_unique( array_filter( wp_parse_id_list( $value ) ) ) );
+			} elseif ( 'weight' === $key ) {
+				$value = self::clean_weight( $value );
+			} elseif ( 'require_tax' === $key ) {
+				$value = self::clean_numbers( $value );
+			} elseif ( is_string( $value ) ) {
+				$value = sanitize_text_field( $value );
+			} elseif ( ! is_scalar( $value ) ) {
+				continue;
+			}
+			$out[ $key ] = $value;
+		}
+		return $out;
+	}
+
+	/**
+	 * Clean the weight setting: numbers for title and body, numbers per taxonomy under "tax".
+	 *
+	 * @param mixed $weight Value.
+	 * @return array
+	 */
+	private static function clean_weight( $weight ) {
+		$weight = is_array( $weight ) ? $weight : array();
+		$tax    = isset( $weight['tax'] ) ? $weight['tax'] : array();
+		unset( $weight['tax'] );
+		$out        = array_intersect_key( self::clean_numbers( $weight ), array_flip( array( 'title', 'body' ) ) );
+		$out['tax'] = self::clean_numbers( $tax );
+		return $out;
+	}
+
+	/**
+	 * Keep numeric entries only, with clean keys.
+	 *
+	 * @param mixed $values Values.
+	 * @return array
+	 */
+	private static function clean_numbers( $values ) {
+		$out = array();
+		foreach ( is_array( $values ) ? $values : array() as $key => $value ) {
+			if ( is_numeric( $value ) ) {
+				$out[ sanitize_key( $key ) ] = $value + 0;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -328,8 +409,8 @@ class RelKit_Settings {
 			if ( isset( $_POST['option_page'] ) ) {
 				return $old;
 			}
-			// Programmatic update_option() (imports, compat setters): values are already clean.
-			return self::coerce( array_intersect_key( $input, self::defaults() ) );
+			// Programmatic update_option() (imports, compat setters).
+			return self::clean( array_intersect_key( $input, self::defaults() ) );
 		}
 		$out = $old;
 
@@ -358,7 +439,7 @@ class RelKit_Settings {
 
 		foreach ( array( 'before_title', 'after_title', 'before_post', 'after_post', 'before_related', 'after_related', 'no_results', 'rss_before_title', 'rss_after_title', 'rss_before_post', 'rss_after_post', 'rss_before_related', 'rss_after_related', 'rss_no_results', 'thumbnails_heading', 'rss_thumbnails_heading' ) as $key ) {
 			if ( isset( $input[ $key ] ) && is_string( $input[ $key ] ) ) {
-				$out[ $key ] = wp_kses_post( wp_unslash( $input[ $key ] ) );
+				$out[ $key ] = wp_kses_post( $input[ $key ] );
 			}
 		}
 		foreach ( array( 'thumbnails_default', 'rss_thumbnails_default' ) as $key ) {
@@ -446,6 +527,7 @@ class RelKit_Settings {
 		if ( isset( $input['exclude_ids'] ) && is_string( $input['exclude_ids'] ) ) {
 			$exclude = array_merge( $exclude, wp_parse_id_list( $input['exclude_ids'] ) );
 		}
+		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- a settings key (term IDs), not a query argument.
 		$out['exclude'] = implode( ',', array_unique( array_filter( $exclude ) ) );
 
 		self::reset_cache();
