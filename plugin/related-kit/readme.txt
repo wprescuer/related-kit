@@ -39,7 +39,7 @@ Related Kit uses the same relevance formula as YARPP, so the same posts are list
 * The search indexes YARPP created are used as they are.
 * While YARPP is still active, Related Kit pauses itself and shows a button to deactivate YARPP, so related posts never appear twice.
 
-You can turn this compatibility layer off in the settings once your theme no longer needs it.
+This compatibility layer is only switched on when YARPP's settings are found on your site. On other sites Related Kit defines none of YARPP's names. You can turn it off, or on by hand, in the settings.
 
 Settings of Contextual Related Posts can be imported too. That plugin scores posts differently, so its lists will not be identical.
 
@@ -68,7 +68,7 @@ Related Kit is not affiliated with or endorsed by YARPP, its authors or Shareaho
 1. Install Related Kit from Plugins › Add New, or upload the `related-kit` folder to `/wp-content/plugins/`.
 2. Activate it. If YARPP is active, Related Kit shows a notice with a button to deactivate YARPP; your settings carry over.
 3. Go to Settings › Related Kit to choose how posts are matched and where the list appears.
-4. To place the list yourself, add the "Related posts" block, use `[related_kit]`, or call `yarpp_related()` from a theme template.
+4. To place the list yourself, add the "Related posts" block, use `[related_kit]`, or, on sites that used YARPP, keep calling `yarpp_related()` from your theme template.
 
 == Frequently Asked Questions ==
 
@@ -86,11 +86,11 @@ Only when titles or content are used for matching. If YARPP created them, they a
 
 = Can I use my own template? =
 
-Yes. Put a file named `related-kit-template-something.php` (or an existing `yarpp-template-something.php`) in your theme or child theme and choose it in the settings, the block or the shortcode (`template="related-kit-template-something.php"`). Inside it, use a normal loop: `have_posts()`, `the_post()`, `the_title()`, and `the_score()` for the relevance score.
+Yes. Put a file named `related-kit-template-something.php` (or an existing `yarpp-template-something.php`) in your theme or child theme and choose it in the settings, the block or the shortcode (`template="related-kit-template-something.php"`). Inside it, use a normal loop: `have_posts()`, `the_post()`, `the_title()`, and `RelKit_Render::score()` for the relevance score (`the_score()` also works while YARPP compatibility is on).
 
 = Which shortcode attributes are supported? =
 
-`[related_kit]` and `[yarpp]` accept:
+`[related_kit]` (and `[yarpp]`, while YARPP compatibility is on) accept:
 
 * `reference_id`
 * `limit`

@@ -101,11 +101,16 @@ class RelKit_Guard {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
+		// Dashboard and Plugins screens only.
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) ) {
+			return;
+		}
 		$files = self::conflicting_plugin_files();
 		echo '<div class="notice notice-warning relkit-dormant-notice"><p><strong>' . esc_html__( 'Related Kit is paused.', 'related-kit' ) . '</strong> ';
 		esc_html_e( 'YARPP (Yet Another Related Posts Plugin) is active, so Related Kit does nothing to avoid showing related posts twice. Deactivate YARPP to switch: its settings, per-post choices and widgets are copied automatically and its own data is left untouched.', 'related-kit' );
 		echo '</p>';
-		if ( $files ) {
+		if ( $files && self::can_deactivate( $files ) ) {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=relkit_deactivate_conflict' ), 'relkit_deactivate_conflict' );
 			echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Deactivate YARPP and switch to Related Kit', 'related-kit' ) . '</a></p>';
 		}
@@ -113,18 +118,28 @@ class RelKit_Guard {
 	}
 
 	/**
+	 * Whether the user may deactivate these plugins: network-active ones need a network administrator.
+	 *
+	 * @param string[] $files Plugin files.
+	 * @return bool
+	 */
+	private static function can_deactivate( array $files ) {
+		$network = is_multisite() ? array_intersect( $files, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) ) : array();
+		return current_user_can( 'activate_plugins' ) && ( ! $network || current_user_can( 'manage_network_plugins' ) );
+	}
+
+	/**
 	 * Handler for the deactivate button.
 	 */
 	public static function deactivate_conflict() {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
+		$files = self::conflicting_plugin_files();
+		if ( ! self::can_deactivate( $files ) ) {
 			wp_die( esc_html__( 'You are not allowed to deactivate plugins.', 'related-kit' ), 403 );
 		}
 		check_admin_referer( 'relkit_deactivate_conflict' );
-		$files = self::conflicting_plugin_files();
 		if ( $files ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			$network = is_multisite() && is_network_admin();
-			deactivate_plugins( $files, false, $network );
+			deactivate_plugins( $files ); // Covers network-active plugins too; the capability was checked above.
 		}
 		wp_safe_redirect( admin_url( 'options-general.php?page=related-kit&relkit_msg=switched' ) );
 		exit;

@@ -96,7 +96,10 @@ class RelKit_Admin {
 			return;
 		}
 		$screen = get_current_screen();
-		$log    = get_option( RelKit_Import::LOG, array() );
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins', 'settings_page_' . self::SLUG ), true ) ) {
+			return;
+		}
+		$log = get_option( RelKit_Import::LOG, array() );
 		if ( is_array( $log ) && $log && ! get_option( 'relkit_import_notice_seen' ) ) {
 			$last = end( $log );
 			if ( ! empty( $last['auto'] ) && 'yarpp' === $last['source'] ) {
@@ -111,7 +114,7 @@ class RelKit_Admin {
 				echo ' <a href="' . esc_url( self::url( 'import' ) ) . '">' . esc_html__( 'Details', 'related-kit' ) . '</a> | <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'related-kit' ) . '</a></p></div>';
 			}
 		}
-		if ( $screen && 'settings_page_' . self::SLUG === $screen->id ) {
+		if ( 'settings_page_' . self::SLUG === $screen->id ) {
 			$weight = (array) RelKit_Settings::get( 'weight' );
 			$ft     = RelKit_Engine::fulltext();
 			if ( ( ! empty( $weight['title'] ) && '' === $ft['title'] ) || ( ! empty( $weight['body'] ) && '' === $ft['body'] ) ) {
@@ -399,7 +402,7 @@ class RelKit_Admin {
 
 		// Advanced.
 		echo '<h2>' . esc_html__( 'Advanced', 'related-kit' ) . '</h2>';
-		self::checkbox( 'compat', __( 'YARPP compatibility', 'related-kit' ), $s['compat'], __( 'Keeps the [yarpp] shortcode, the YARPP block and widget, theme functions such as yarpp_related() and related_posts(), the yarpp/v1 REST route and YARPP\'s CSS classes working.', 'related-kit' ) );
+		self::checkbox( 'compat', __( 'YARPP compatibility', 'related-kit' ), $s['compat'], __( 'Keeps the [yarpp] shortcode, the YARPP block and widget, theme functions such as yarpp_related() and related_posts(), the yarpp/v1 REST route and YARPP\'s CSS classes working. Only needed on sites that used YARPP; it is switched on when YARPP\'s settings are imported.', 'related-kit' ) );
 		self::checkbox( 'delete_on_uninstall', __( 'Delete all Related Kit data when the plugin is deleted', 'related-kit' ), $s['delete_on_uninstall'], __( 'Settings, per-post choices and the search indexes Related Kit created. The cache table is always removed. Data of other plugins is never touched.', 'related-kit' ) );
 
 		submit_button();
@@ -566,7 +569,8 @@ class RelKit_Admin {
 				array(
 					'restEnabled' => (bool) RelKit_Settings::get( 'rest_api_display' ),
 					'limit'       => (int) RelKit_Settings::get( 'limit' ),
-				)
+				),
+				JSON_HEX_TAG
 			) . ';',
 			'before'
 		);

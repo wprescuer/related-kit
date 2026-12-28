@@ -529,7 +529,7 @@ class RelKit_Render {
 			$out .= $o['before_related'] . "\n";
 			while ( have_posts() ) {
 				the_post();
-				$title = get_the_title();
+				$title = wp_kses_post( get_the_title() );
 				$score = '';
 				if ( current_user_can( 'manage_options' ) && 'rss' !== $domain && ! is_admin() ) {
 					$round = round( (float) self::score(), 1 );
@@ -583,7 +583,7 @@ class RelKit_Render {
 				} elseif ( $default ) {
 					$out .= '<span class="' . esc_attr( self::cls( 'thumbnail-default' ) ) . '"><img src="' . esc_url( $default ) . '" alt="" data-pin-nopin="true" /></span>';
 				}
-				$out .= '<span class="' . esc_attr( self::cls( 'thumbnail-title' ) ) . '">' . get_the_title() . '</span>';
+				$out .= '<span class="' . esc_attr( self::cls( 'thumbnail-title' ) ) . '">' . wp_kses_post( get_the_title() ) . '</span>';
 				$out .= '</a>' . "\n";
 			}
 			$out .= "</div>\n";
@@ -608,7 +608,7 @@ class RelKit_Render {
 		$out = '<ol>';
 		while ( have_posts() ) {
 			the_post();
-			$out .= '<li><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_title() . '</a></li>';
+			$out .= '<li><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . wp_kses_post( get_the_title() ) . '</a></li>';
 		}
 		return $out . '</ol>';
 	}

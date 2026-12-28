@@ -43,7 +43,7 @@ class RelKit_Block {
 			'compat'      => RelKit_Plugin::compat(),
 			'defaultSize' => (int) RelKit_Settings::get( 'limit' ),
 		);
-		wp_add_inline_script( 'relkit-block', 'window.relkitBlockData = ' . wp_json_encode( $data ) . ';', 'before' );
+		wp_add_inline_script( 'relkit-block', 'window.relkitBlockData = ' . wp_json_encode( $data, JSON_HEX_TAG ) . ';', 'before' );
 		wp_register_style( 'relkit-related', plugins_url( 'assets/css/related-kit.css', RELKIT_FILE ), array(), RELKIT_VERSION );
 
 		register_block_type(

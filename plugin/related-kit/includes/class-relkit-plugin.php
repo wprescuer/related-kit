@@ -20,11 +20,16 @@ class RelKit_Plugin {
 	}
 
 	/**
-	 * Whether the YARPP compatibility layer is on.
+	 * Whether the YARPP compatibility layer is on. It provides YARPP's public names, so it is only
+	 * on by default where YARPP was used before; elsewhere Related Kit defines nothing but its own.
 	 *
 	 * @return bool
 	 */
 	public static function compat() {
+		if ( ! RelKit_Settings::exists() ) {
+			// First request after the switch: YARPP's settings are imported later, on init.
+			return false !== get_option( 'yarpp', false );
+		}
 		return (bool) RelKit_Settings::get( 'compat' );
 	}
 

@@ -85,6 +85,9 @@ for name, client in (('editor', editor), ('author', author), ('subscriber', subs
 
 nonce = admin.find(r'name="_wpnonce" value="([0-9a-f]+)"', page)
 before = settings()
+check('switching from YARPP turned the compatibility layer on; it is off by default', before['compat'] is True and php("echo wp_json_encode( RelKit_Settings::defaults()['compat'] );") is False)
+for path in ('index.php', 'plugins.php', 'users.php', 'options-writing.php', 'edit.php', 'edit-comments.php', 'tools.php'):
+    check('no Related Kit assets on ' + path, 'related-kit/assets/' not in admin.req('/wp-admin/' + path))
 
 
 def save_form(overrides, client=admin, nonce_value=None):
@@ -317,7 +320,24 @@ href = admin.find(r'href="(plugins\.php\?action=activate&amp;plugin=yet-another-
 code, text = admin.req('/wp-admin/' + href.replace('&amp;', '&'), raw=True)
 active = subprocess.run(dc + ['plugin', 'is-active', 'yet-another-related-posts-plugin'], capture_output=True).returncode == 0
 check('YARPP can be activated from the Plugins screen while Related Kit is active', active and 'Related Kit is paused' in text, (code, text[-300:]))
+check('paused notice only on the Dashboard and Plugins screens', 'Related Kit is paused' in admin.req('/wp-admin/index.php') and not any('Related Kit is paused' in admin.req('/wp-admin/' + p) for p in ('users.php', 'edit.php', 'options-general.php')))
 cli('plugin', 'uninstall', 'yet-another-related-posts-plugin', '--deactivate')
+
+# ------------------------------------------------------------ a site that never had YARPP
+NAMES = '''$f = array(); foreach ( array( 'yarpp_related', 'yarpp_get_related', 'yarpp_related_exist', 'related_posts', 'related_pages', 'related_entries', 'related_posts_exist', 'the_score', 'get_the_score' ) as $n ) { if ( function_exists( $n ) ) { $f[] = $n . '()'; } }
+if ( isset( $GLOBALS['yarpp'] ) ) { $f[] = '$yarpp'; } if ( shortcode_exists( 'yarpp' ) ) { $f[] = '[yarpp]'; } if ( WP_Block_Type_Registry::get_instance()->is_registered( 'yarpp/yarpp-block' ) ) { $f[] = 'block'; }
+global $wp_widget_factory; foreach ( $wp_widget_factory->widgets as $w ) { if ( 'yarpp_widget' === $w->id_base ) { $f[] = 'widget'; } }
+if ( preg_grep( '#^/yarpp/#', array_keys( rest_get_server()->get_routes() ) ) ) { $f[] = 'yarpp/v1'; } if ( has_image_size( 'yarpp-thumbnail' ) ) { $f[] = 'image size'; } echo wp_json_encode( $f );'''
+cli('option', 'delete', 'yarpp')
+cli('option', 'delete', 'relkit_settings')
+first = php(NAMES)
+second = php(NAMES)
+check("without YARPP's settings, none of YARPP's names are defined (first and later requests)", first == [] and second == [] and settings()['compat'] is False, (first, second))
+out = visitor.req(link)
+check('without YARPP, output has no yarpp classes', 'yarpp' not in out.lower())
+cli('eval', "delete_option( 'relkit_settings' ); update_option( 'yarpp', array( 'threshold' => 1 ) );")  # one request: each one creates the settings when missing
+first = php(NAMES)
+check("with YARPP's settings, its names work from the first request on", 'yarpp_related()' in first and '[yarpp]' in first and '$yarpp' in first and 'widget' in first and settings()['compat'] is True, first)
 
 passed = sum(1 for _, ok in results if ok)
 print('\n%d/%d passed' % (passed, len(results)))

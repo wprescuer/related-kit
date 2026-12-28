@@ -18,7 +18,7 @@ admin without nonce -> 403
 editor with admin nonce -> 403
 admin with nonce -> 200 | landed on settings with switched message: True
 active after switch: related-kit 
-import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1798104973}]
+import log: [{"source":"yarpp","auto":true,"settings":48,"hidden":1,"widgets":1,"time":1798436574}]
 http snapshot added for 56 posts
 -- diff YARPP vs Related Kit:
 /posts/50 Book Telescope 1/rest: [] -> [[52, 11.3437], [51, 11.2954]]

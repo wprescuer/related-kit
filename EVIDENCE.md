@@ -1,11 +1,22 @@
 # Related Kit 1.0.0: test evidence
 
-This file lists only what was actually run, on 2026-12-14 and 2026-12-24, on the development machine: Windows 11, Docker Engine 29.6.2, Python 3.13.14. Raw output is in `test-env/results/`. The final runs used the plugin code that is in `dist/related-kit.zip`.
+This file lists only what was actually run, on 2026-12-14, 2026-12-24 and 2026-12-28, on the development machine: Windows 11, Docker Engine 29.6.2, Python 3.13.14. Raw output is in `test-env/results/`. The final runs used the plugin code that is in `dist/related-kit.zip`.
 
 ## Deliverable
 
-- `dist/related-kit.zip`: 74,274 bytes, 38 files, top folder `related-kit/`.
-- sha256 `afed084709cea0a590d771fd6625d9b8e863e46b8678019907afc454e499102e`. Built with `python -I build-zip.py`, which uses sorted entries and fixed timestamps, so the same sources give the same hash (two builds gave the same value).
+- `dist/related-kit.zip`: 74,925 bytes, 38 files, top folder `related-kit/`.
+- sha256 `99ea8fdba68b3b08e020b1ef9cc3a37f9751cd08ab0d3ea14083844c1451d414`. Built with `python -I build-zip.py`, which uses sorted entries and fixed timestamps, so the same sources give the same hash (two builds gave the same value).
+
+## Pre-submission update, 2026-12-28
+
+Audit against the second WordPress.org review of a sister plugin. Changed:
+
+- The YARPP compatibility layer (YARPP's function names, `$yarpp`, shortcode, block, widget, REST route, CSS classes) is off by default. It is on where YARPP's settings are found, from the first request after the switch.
+- Notices show only on the Dashboard, Plugins and Related Kit screens.
+- The "Deactivate YARPP" button also works for a network-active YARPP, and is shown only to users who may deactivate it. Checked by hand on a multisite: a site administrator sees no button; the network administrator's click deactivated YARPP.
+- Post titles in the built-in templates pass through `wp_kses_post()`; inline JSON escapes `<`.
+
+Both environments were rebuilt and every scripted suite run: **81/81 passed** on A and on B, the switch test still shows identical related lists, and Plugin Check with all categories gives **0 errors, 0 warnings**. 12 checks are new. The same tests run against the previous code gave 77/81. The final zip was also installed and activated through the Plugins screen on a fresh WordPress 7.2 with `WP_DEBUG` and `WP_DEBUG_DISPLAY` on: no notice on any admin screen checked, on the front page or in `debug.log`, also after deleting the plugin.
 
 ## Pre-submission update, 2026-12-24
 
@@ -99,8 +110,8 @@ The remaining differences, all explained:
 
 ## 2. Functional tests (`functional_tests.py`)
 
-- A: **69/69 passed** (`results/A-functional.txt`).
-- B: **69/69 passed** (`results/B-functional.txt`).
+- A: **81/81 passed** (`results/A-functional.txt`).
+- B: **81/81 passed** (`results/B-functional.txt`).
 
 They run over HTTP as real logged-in users (admin, editor, author, subscriber) after the switch. They cover:
 

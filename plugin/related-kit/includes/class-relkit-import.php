@@ -138,6 +138,9 @@ class RelKit_Import {
 	 */
 	public static function import_yarpp( $auto = false ) {
 		$mapped = self::map_yarpp();
+		$count  = count( $mapped );
+		// Existing content and themes may call YARPP's shortcode, block and functions.
+		$mapped['compat'] = true;
 		if ( RelKit_Settings::exists() ) {
 			RelKit_Settings::update( $mapped );
 		} else {
@@ -164,7 +167,7 @@ class RelKit_Import {
 			array(
 				'source'   => 'yarpp',
 				'auto'     => $auto,
-				'settings' => count( $mapped ),
+				'settings' => $count,
 				'hidden'   => count( $hidden ),
 				'widgets'  => $copied,
 			)

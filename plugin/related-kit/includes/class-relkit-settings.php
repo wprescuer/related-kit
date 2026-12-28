@@ -102,7 +102,7 @@ class RelKit_Settings {
 			'rest_api_client_side_caching'        => false,
 			'rest_api_cache_time'                 => 15,
 			// Related Kit additions.
-			'compat'                              => true,
+			'compat'                              => false, // Switched on when YARPP was used on the site (see RelKit_Import).
 			'delete_on_uninstall'                 => false,
 		);
 	}

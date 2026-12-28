@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T09:38:50+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:00:30+00:00\n"
 "Project-Id-Version: Related Kit 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/related-kit\n"
 "X-Domain: related-kit\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: related-kit.php:3
 #: includes/class-relkit-admin.php:55
-#: includes/class-relkit-admin.php:140
+#: includes/class-relkit-admin.php:143
 #: includes/class-relkit-widget.php:50
 msgid "Related Kit"
 msgstr ""
@@ -38,284 +38,284 @@ msgid "https://aamirkhan.one/"
 msgstr ""
 
 #: includes/class-relkit-admin.php:73
-#: includes/class-relkit-admin.php:133
+#: includes/class-relkit-admin.php:136
 msgid "Settings"
 msgstr ""
 
 #. translators: 1: number of hidden-post flags, 2: number of widgets
-#: includes/class-relkit-admin.php:107
+#: includes/class-relkit-admin.php:110
 #, php-format
 msgid "Related Kit took over the settings of YARPP, %1$d per-post \"do not show\" choices and %2$d widgets. YARPP's own data was not changed."
 msgstr ""
 
-#: includes/class-relkit-admin.php:111
-#: includes/class-relkit-admin.php:458
+#: includes/class-relkit-admin.php:114
+#: includes/class-relkit-admin.php:461
 msgid "Details"
 msgstr ""
 
-#: includes/class-relkit-admin.php:111
+#: includes/class-relkit-admin.php:114
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-relkit-admin.php:118
+#: includes/class-relkit-admin.php:121
 msgid "Title or content matching is switched on, but the search indexes it needs do not exist yet, so only categories, tags and other terms are used for now. Create them on the Tools tab."
 msgstr ""
 
-#: includes/class-relkit-admin.php:134
+#: includes/class-relkit-admin.php:137
 msgid "Import"
 msgstr ""
 
-#: includes/class-relkit-admin.php:135
+#: includes/class-relkit-admin.php:138
 msgid "Tools"
 msgstr ""
 
-#: includes/class-relkit-admin.php:142
+#: includes/class-relkit-admin.php:145
 msgid "Related Kit sections"
 msgstr ""
 
-#: includes/class-relkit-admin.php:165
+#: includes/class-relkit-admin.php:168
 msgid "YARPP was deactivated. Related Kit is now showing related posts with the same settings."
 msgstr ""
 
-#: includes/class-relkit-admin.php:166
+#: includes/class-relkit-admin.php:169
 msgid "The related posts cache was emptied. Lists are rebuilt as posts are viewed."
 msgstr ""
 
-#: includes/class-relkit-admin.php:167
+#: includes/class-relkit-admin.php:170
 msgid "Related posts were worked out for a batch of posts."
 msgstr ""
 
-#: includes/class-relkit-admin.php:168
+#: includes/class-relkit-admin.php:171
 msgid "Search indexes created."
 msgstr ""
 
-#: includes/class-relkit-admin.php:169
+#: includes/class-relkit-admin.php:172
 msgid "The search indexes could not be created. Your database may not support FULLTEXT indexes on this table."
 msgstr ""
 
-#: includes/class-relkit-admin.php:170
+#: includes/class-relkit-admin.php:173
 msgid "Import finished. The source plugin's data was only read."
 msgstr ""
 
-#: includes/class-relkit-admin.php:236
+#: includes/class-relkit-admin.php:239
 msgid "Do not use"
 msgstr ""
 
-#: includes/class-relkit-admin.php:237
+#: includes/class-relkit-admin.php:240
 msgid "Use"
 msgstr ""
 
-#: includes/class-relkit-admin.php:238
+#: includes/class-relkit-admin.php:241
 msgid "Use, with extra weight"
 msgstr ""
 
-#: includes/class-relkit-admin.php:241
+#: includes/class-relkit-admin.php:244
 msgid "Require at least one shared term"
 msgstr ""
 
-#: includes/class-relkit-admin.php:242
+#: includes/class-relkit-admin.php:245
 msgid "Require at least two shared terms"
 msgstr ""
 
-#: includes/class-relkit-admin.php:289
+#: includes/class-relkit-admin.php:292
 msgid "How posts are matched"
 msgstr ""
 
-#: includes/class-relkit-admin.php:291
+#: includes/class-relkit-admin.php:294
 msgid "Titles"
 msgstr ""
 
-#: includes/class-relkit-admin.php:294
+#: includes/class-relkit-admin.php:297
 msgid "Content"
 msgstr ""
 
-#: includes/class-relkit-admin.php:303
+#: includes/class-relkit-admin.php:306
 msgid "Match threshold"
 msgstr ""
 
-#: includes/class-relkit-admin.php:303
+#: includes/class-relkit-admin.php:306
 msgid "Minimum score a post needs to be listed. Higher means fewer, closer matches."
 msgstr ""
 
-#: includes/class-relkit-admin.php:307
+#: includes/class-relkit-admin.php:310
 msgid "Which posts can be listed"
 msgstr ""
 
-#: includes/class-relkit-admin.php:308
+#: includes/class-relkit-admin.php:311
 msgid "Post types to pick related posts from"
 msgstr ""
 
-#: includes/class-relkit-admin.php:314
+#: includes/class-relkit-admin.php:317
 msgid "Only relate posts of the same type"
 msgstr ""
 
-#: includes/class-relkit-admin.php:315
+#: includes/class-relkit-admin.php:318
 msgid "Include password-protected posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:316
+#: includes/class-relkit-admin.php:319
 msgid "Include sticky posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:317
+#: includes/class-relkit-admin.php:320
 msgid "Only posts published before the current one"
 msgstr ""
 
-#: includes/class-relkit-admin.php:318
+#: includes/class-relkit-admin.php:321
 msgid "Only posts from the last"
 msgstr ""
 
-#: includes/class-relkit-admin.php:319
+#: includes/class-relkit-admin.php:322
 msgid "Number"
 msgstr ""
 
-#: includes/class-relkit-admin.php:320
+#: includes/class-relkit-admin.php:323
 msgid "Unit"
 msgstr ""
 
-#: includes/class-relkit-admin.php:326
+#: includes/class-relkit-admin.php:329
 msgid "Never list posts in these terms"
 msgstr ""
 
-#: includes/class-relkit-admin.php:348
+#: includes/class-relkit-admin.php:351
 msgid "Other excluded term IDs (term_taxonomy_id, comma separated)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:352
+#: includes/class-relkit-admin.php:355
 msgid "Display on your site"
 msgstr ""
 
-#: includes/class-relkit-admin.php:353
+#: includes/class-relkit-admin.php:356
 msgid "Show automatically after the content of"
 msgstr ""
 
-#: includes/class-relkit-admin.php:359
+#: includes/class-relkit-admin.php:362
 msgid "Also show on archive and blog pages"
 msgstr ""
 
-#: includes/class-relkit-admin.php:361
+#: includes/class-relkit-admin.php:364
 msgid "Number of related posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:362
+#: includes/class-relkit-admin.php:365
 msgid "Order"
 msgstr ""
 
-#: includes/class-relkit-admin.php:367
+#: includes/class-relkit-admin.php:370
 #: assets/js/block.js:78
 msgid "Layout"
 msgstr ""
 
-#: includes/class-relkit-admin.php:371
+#: includes/class-relkit-admin.php:374
 msgid "Theme templates are files named related-kit-template-*.php or yarpp-template-*.php in your theme folder."
 msgstr ""
 
-#: includes/class-relkit-admin.php:372
+#: includes/class-relkit-admin.php:375
 msgid "List: before the list (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:373
+#: includes/class-relkit-admin.php:376
 msgid "List: after the list (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:374
+#: includes/class-relkit-admin.php:377
 msgid "List: before each item (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:375
+#: includes/class-relkit-admin.php:378
 msgid "List: after each item (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:376
+#: includes/class-relkit-admin.php:379
 msgid "When nothing is related (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:377
+#: includes/class-relkit-admin.php:380
 msgid "Excerpts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:378
+#: includes/class-relkit-admin.php:381
 msgid "Show an excerpt under each title (list layout)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:380
+#: includes/class-relkit-admin.php:383
 msgid "Excerpt length (words)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:381
+#: includes/class-relkit-admin.php:384
 msgid "Before each excerpt (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:382
+#: includes/class-relkit-admin.php:385
 msgid "After each excerpt (HTML)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:383
+#: includes/class-relkit-admin.php:386
 msgid "Thumbnails: heading"
 msgstr ""
 
-#: includes/class-relkit-admin.php:384
+#: includes/class-relkit-admin.php:387
 msgid "Thumbnails: image for posts without one (URL)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:388
+#: includes/class-relkit-admin.php:391
 msgid "Feeds and REST API"
 msgstr ""
 
-#: includes/class-relkit-admin.php:389
+#: includes/class-relkit-admin.php:392
 msgid "Add related posts to feed items"
 msgstr ""
 
-#: includes/class-relkit-admin.php:390
+#: includes/class-relkit-admin.php:393
 msgid "Also add them to feed excerpts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:392
+#: includes/class-relkit-admin.php:395
 msgid "Number of related posts in feeds"
 msgstr ""
 
-#: includes/class-relkit-admin.php:394
+#: includes/class-relkit-admin.php:397
 msgid "Offer the REST endpoint /wp-json/related-kit/v1/related/{id}"
 msgstr ""
 
-#: includes/class-relkit-admin.php:395
+#: includes/class-relkit-admin.php:398
 msgid "Let browsers cache REST responses"
 msgstr ""
 
-#: includes/class-relkit-admin.php:397
+#: includes/class-relkit-admin.php:400
 msgid "Browser cache time (minutes)"
 msgstr ""
 
-#: includes/class-relkit-admin.php:401
+#: includes/class-relkit-admin.php:404
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-relkit-admin.php:402
+#: includes/class-relkit-admin.php:405
 msgid "YARPP compatibility"
 msgstr ""
 
-#: includes/class-relkit-admin.php:402
-msgid "Keeps the [yarpp] shortcode, the YARPP block and widget, theme functions such as yarpp_related() and related_posts(), the yarpp/v1 REST route and YARPP's CSS classes working."
+#: includes/class-relkit-admin.php:405
+msgid "Keeps the [yarpp] shortcode, the YARPP block and widget, theme functions such as yarpp_related() and related_posts(), the yarpp/v1 REST route and YARPP's CSS classes working. Only needed on sites that used YARPP; it is switched on when YARPP's settings are imported."
 msgstr ""
 
-#: includes/class-relkit-admin.php:403
+#: includes/class-relkit-admin.php:406
 msgid "Delete all Related Kit data when the plugin is deleted"
 msgstr ""
 
-#: includes/class-relkit-admin.php:403
+#: includes/class-relkit-admin.php:406
 msgid "Settings, per-post choices and the search indexes Related Kit created. The cache table is always removed. Data of other plugins is never touched."
 msgstr ""
 
-#: includes/class-relkit-admin.php:429
+#: includes/class-relkit-admin.php:432
 msgid "YARPP"
 msgstr ""
 
-#: includes/class-relkit-admin.php:432
+#: includes/class-relkit-admin.php:435
 msgid "Copies YARPP's settings, the posts where you switched the list off, and YARPP widgets. YARPP's own data is only read, so you can switch back."
 msgstr ""
 
 #. translators: %d: number of settings
-#: includes/class-relkit-admin.php:435
+#: includes/class-relkit-admin.php:438
 #, php-format
 msgid "%d setting differs from the current one"
 msgid_plural "%d settings differ from the current ones"
@@ -323,7 +323,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts
-#: includes/class-relkit-admin.php:437
+#: includes/class-relkit-admin.php:440
 #, php-format
 msgid "%d post with the list switched off"
 msgid_plural "%d posts with the list switched off"
@@ -331,113 +331,113 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of widgets
-#: includes/class-relkit-admin.php:439
+#: includes/class-relkit-admin.php:442
 #, php-format
 msgid "%d widget"
 msgid_plural "%d widgets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-relkit-admin.php:441
+#: includes/class-relkit-admin.php:444
 msgid "Import from YARPP"
 msgstr ""
 
-#: includes/class-relkit-admin.php:443
+#: includes/class-relkit-admin.php:446
 msgid "No YARPP settings found."
 msgstr ""
 
-#: includes/class-relkit-admin.php:446
+#: includes/class-relkit-admin.php:449
 msgid "Contextual Related Posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:449
+#: includes/class-relkit-admin.php:452
 msgid "Copies the number of posts, post types, date range, excerpt, heading, display places, excluded categories and which signals to use. Contextual Related Posts scores posts differently, so the lists will not be identical."
 msgstr ""
 
-#: includes/class-relkit-admin.php:451
+#: includes/class-relkit-admin.php:454
 msgid "Import from Contextual Related Posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:453
+#: includes/class-relkit-admin.php:456
 msgid "No Contextual Related Posts settings found."
 msgstr ""
 
-#: includes/class-relkit-admin.php:458
+#: includes/class-relkit-admin.php:461
 msgid "Import history"
 msgstr ""
 
-#: includes/class-relkit-admin.php:458
+#: includes/class-relkit-admin.php:461
 msgid "Date"
 msgstr ""
 
-#: includes/class-relkit-admin.php:458
+#: includes/class-relkit-admin.php:461
 msgid "Source"
 msgstr ""
 
-#: includes/class-relkit-admin.php:467
+#: includes/class-relkit-admin.php:470
 msgid "automatic"
 msgstr ""
 
-#: includes/class-relkit-admin.php:481
+#: includes/class-relkit-admin.php:484
 msgid "Cache"
 msgstr ""
 
 #. translators: 1: number of posts, 2: number of related pairs
-#: includes/class-relkit-admin.php:483
+#: includes/class-relkit-admin.php:486
 #, php-format
 msgid "Related posts are stored for %1$d posts (%2$d links). Lists are rebuilt automatically when posts are published, changed, re-categorised or removed."
 msgstr ""
 
-#: includes/class-relkit-admin.php:484
+#: includes/class-relkit-admin.php:487
 msgid "Work out the next 50 posts now"
 msgstr ""
 
-#: includes/class-relkit-admin.php:485
+#: includes/class-relkit-admin.php:488
 msgid "Empty the cache"
 msgstr ""
 
-#: includes/class-relkit-admin.php:487
+#: includes/class-relkit-admin.php:490
 msgid "Search indexes"
 msgstr ""
 
-#: includes/class-relkit-admin.php:488
+#: includes/class-relkit-admin.php:491
 msgid "Title and content matching uses FULLTEXT indexes on the posts table. Existing ones (for example those YARPP created) are used as they are."
 msgstr ""
 
 #. translators: %s: index name or "missing"
-#: includes/class-relkit-admin.php:490
+#: includes/class-relkit-admin.php:493
 #, php-format
 msgid "Titles: %s"
 msgstr ""
 
-#: includes/class-relkit-admin.php:490
-#: includes/class-relkit-admin.php:492
+#: includes/class-relkit-admin.php:493
+#: includes/class-relkit-admin.php:495
 msgid "missing"
 msgstr ""
 
 #. translators: %s: index name or "missing"
-#: includes/class-relkit-admin.php:492
+#: includes/class-relkit-admin.php:495
 #, php-format
 msgid "Content: %s"
 msgstr ""
 
-#: includes/class-relkit-admin.php:494
+#: includes/class-relkit-admin.php:497
 msgid "Creating the indexes changes the posts table and can take a while on large sites."
 msgstr ""
 
-#: includes/class-relkit-admin.php:495
+#: includes/class-relkit-admin.php:498
 msgid "Create search indexes"
 msgstr ""
 
-#: includes/class-relkit-admin.php:504
+#: includes/class-relkit-admin.php:507
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-relkit-admin.php:538
+#: includes/class-relkit-admin.php:541
 msgid "Unknown action."
 msgstr ""
 
-#: includes/class-relkit-admin.php:586
+#: includes/class-relkit-admin.php:590
 #: includes/class-relkit-block.php:53
 #: includes/class-relkit-block.php:193
 #: includes/class-relkit-widget.php:71
@@ -446,12 +446,12 @@ msgstr ""
 msgid "Related posts"
 msgstr ""
 
-#: includes/class-relkit-admin.php:603
+#: includes/class-relkit-admin.php:607
 #: assets/js/editor.js:108
 msgid "Show related posts after the content"
 msgstr ""
 
-#: includes/class-relkit-admin.php:613
+#: includes/class-relkit-admin.php:617
 #: assets/js/editor.js:67
 msgid "No related posts yet."
 msgstr ""
@@ -495,23 +495,23 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-relkit-guard.php:105
+#: includes/class-relkit-guard.php:110
 msgid "Related Kit is paused."
 msgstr ""
 
-#: includes/class-relkit-guard.php:106
+#: includes/class-relkit-guard.php:111
 msgid "YARPP (Yet Another Related Posts Plugin) is active, so Related Kit does nothing to avoid showing related posts twice. Deactivate YARPP to switch: its settings, per-post choices and widgets are copied automatically and its own data is left untouched."
 msgstr ""
 
-#: includes/class-relkit-guard.php:110
+#: includes/class-relkit-guard.php:115
 msgid "Deactivate YARPP and switch to Related Kit"
 msgstr ""
 
-#: includes/class-relkit-guard.php:120
+#: includes/class-relkit-guard.php:137
 msgid "You are not allowed to deactivate plugins."
 msgstr ""
 
-#: includes/class-relkit-plugin.php:134
+#: includes/class-relkit-plugin.php:139
 msgid "Related Kit: no reference post found for the shortcode."
 msgstr ""
 

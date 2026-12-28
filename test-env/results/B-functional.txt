@@ -3,6 +3,14 @@ PASS settings labels are tied to their controls
 PASS editor cannot open the settings page
 PASS author cannot open the settings page
 PASS subscriber cannot open the settings page
+PASS switching from YARPP turned the compatibility layer on; it is off by default
+PASS no Related Kit assets on index.php
+PASS no Related Kit assets on plugins.php
+PASS no Related Kit assets on users.php
+PASS no Related Kit assets on options-writing.php
+PASS no Related Kit assets on edit.php
+PASS no Related Kit assets on edit-comments.php
+PASS no Related Kit assets on tools.php
 PASS saving the form unchanged keeps the imported settings
 PASS bad input is clamped or rejected
 PASS HTML settings are filtered (no script)
@@ -69,5 +77,9 @@ PASS no new debug.log lines during the tests
 PASS YARPP can be installed and activated with WP-CLI while Related Kit is active
 PASS Related Kit is dormant once YARPP is active
 PASS YARPP can be activated from the Plugins screen while Related Kit is active
+PASS paused notice only on the Dashboard and Plugins screens
+PASS without YARPP's settings, none of YARPP's names are defined (first and later requests)
+PASS without YARPP, output has no yarpp classes
+PASS with YARPP's settings, its names work from the first request on
 
-69/69 passed
+81/81 passed
